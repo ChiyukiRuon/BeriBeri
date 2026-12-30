@@ -103,7 +103,8 @@ export default defineConfig(({ command }) => ({
   plugins: [
     ...sharedConfig.plugins!,
 
-    MV3Hmr(),
+    // Vitest also starts a Vite server. Keep its modules out of the unpacked extension.
+    !process.env.VITEST && MV3Hmr(),
   ],
   test: {
     globals: true,

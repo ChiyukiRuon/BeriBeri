@@ -8,6 +8,7 @@ import { BEWLY_MOUNTED } from '~/constants/globalEvents'
 import { settings } from '~/logic'
 import { setupApp } from '~/logic/common-setup'
 import RESET_BEWLY_CSS from '~/styles/reset.css?raw'
+import { prepareHomeHeader } from '~/utils/home-header'
 import { runWhenIdle } from '~/utils/lazyLoad'
 import { compareVersions, getBilibiliLocale, injectCSS, isHomePage, isInIframe, isNotificationPage, isVideoOrBangumiPage, withoutBilibiliLocale } from '~/utils/main'
 import { SVG_ICONS } from '~/utils/svgIcons'
@@ -194,12 +195,8 @@ async function onDOMLoaded() {
   // Remove the original Bilibili homepage if in Bilibili homepage & useOriginalBilibiliHomepage is enabled
   if (changeHomePage) {
     originalTopBar = document.querySelector<HTMLElement>('.bili-header')
-    const originalTopBarInnerUselessContents = document.querySelectorAll<HTMLElement>('.bili-header > *:not(.bili-header__bar)')
-
-    if (originalTopBar) {
-      // always show the background on the original bilibili top bar
-      originalTopBar.querySelector('.bili-header__bar')?.classList.add('slide-down')
-    }
+    if (originalTopBar)
+        prepareHomeHeader(originalTopBar)
 
     // Remove the original Bilibili homepage if in Bilibili homepage & useOriginalBilibiliHomepage is enabled
     document.body.innerHTML = ''
@@ -211,8 +208,6 @@ async function onDOMLoaded() {
       }
     `)
 
-    if (originalTopBarInnerUselessContents)
-      originalTopBarInnerUselessContents.forEach(item => (item as HTMLElement).style.display = 'none')
     if (originalTopBar)
       document.body.appendChild(originalTopBar)
   }
